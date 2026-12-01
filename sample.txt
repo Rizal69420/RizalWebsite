@@ -1,0 +1,11 @@
+PC Case: (PC case atau chassis) adalah wadah pelindung yang menampung dan menyusun komponen utama komputer desktop—seperti motherboard, prosesor, RAM, kartu grafis (GPU), penyimpanan, dan catu daya (PSU)
+
+CPU Cooler: Komponen pendingin yang menyerap panas dari prosesor (CPU) dan membuangnya agar suhu tetap aman, mencegah thermal throttling, serta menjaga umur komponen computer
+
+Gigabyte
+ASRock
+Micron
+
+AMD Ryzen 9 9950X3D: 16-core, 32-thread desktop processor built on AMD's Zen 5 ("Granite Ridge") architecture with 2nd-generation 3D V-Cache for high-end gaming and content creation
+
+unlocked 16-core, 32-thread desktop processor for Socket AM5 that runs at a 4.3 GHz base clock and boosts up to 5.7 GHz. Built on the Zen 5 architecture with 2nd-generation 3D V-Cache, it packs 128 MB of L3 cache, supports DDR5-5600 memory and PCIe 5.0, and operates at a 170 W TDP without a bundled cooler.
