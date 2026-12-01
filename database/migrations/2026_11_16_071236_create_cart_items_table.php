@@ -19,9 +19,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::table('cart_items', function (Blueprint $table) {
-            $table->decimal('price', 10, 2)->after('quantity');
-        });
     }
 
     /**

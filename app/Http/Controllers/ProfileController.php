@@ -58,18 +58,16 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
-    public function index()
+    public function index(): View
     {
         try {
-            // withoutVerifying() prevents local Windows/Laragon SSL cURL errors
-            $newsResponse = Http::withoutVerifying()
-                ->timeout(5)
+            $newsResponse = Http::timeout(5)
                 ->get('https://api.rss2json.com/v1/api.json?rss_url=https://www.theverge.com/rss/index.xml');
 
             $articles = $newsResponse->successful()
                 ? collect($newsResponse->json()['items'] ?? [])->take(3)
                 : collect();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $articles = collect();
         }
 

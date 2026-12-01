@@ -20,34 +20,6 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// User & Admin Dashboards & Shop Catalog
-Route::get('/dashboard', function () {
-    try {
-        $stats = [
-            'products_count' => \App\Models\Product::count(),
-            'categories_count' => \App\Models\Category::count(),
-            'brands_count' => \App\Models\Brand::count(),
-            'orders_count' => \App\Models\Order::count(),
-            'out_of_stock_count' => \App\Models\Product::where('stock', '<=', 0)->count(),
-        ];
-        $products = \App\Models\Product::with(['category', 'brand'])->latest()->get();
-        $categories = \App\Models\Category::all();
-        $brands = \App\Models\Brand::all();
-    } catch (\Throwable) {
-        $stats = [
-            'products_count' => 0,
-            'categories_count' => 0,
-            'brands_count' => 0,
-            'orders_count' => 0,
-            'out_of_stock_count' => 0,
-        ];
-        $products = collect();
-        $categories = collect();
-        $brands = collect();
-    }
-    return view('dashboard', compact('stats', 'products', 'categories', 'brands'));
-})->middleware(['auth'])->name('dashboard');
-
 Route::get('/dashboard', [ProfileController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('dashboard');

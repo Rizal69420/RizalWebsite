@@ -9,6 +9,7 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class AdminManagementTest extends TestCase
@@ -38,6 +39,14 @@ class AdminManagementTest extends TestCase
     public function test_admin_can_view_all_management_tables(): void
     {
         $admin = User::factory()->admin()->create();
+
+        Http::fake([
+            'api.rss2json.com/*' => Http::response(['items' => []]),
+        ]);
+
+        $dashboardResponse = $this->actingAs($admin)->get(route('dashboard'));
+        $dashboardResponse->assertOk();
+        $dashboardResponse->assertSee('Akses Cepat Tabel Database');
 
         // Products table
         $response = $this->actingAs($admin)->get(route('admin.products.index'));
@@ -200,6 +209,38 @@ class AdminManagementTest extends TestCase
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
     }
 
+    public function test_admin_can_view_product_category_and_brand_details(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $category = Category::create(['name' => 'Graphics Cards']);
+        $brand = Brand::create(['name' => 'NVIDIA', 'slug' => 'nvidia']);
+        $product = Product::create([
+            'category_id' => $category->id,
+            'brand_id' => $brand->id,
+            'name' => 'GeForce RTX 4070',
+            'description' => 'A graphics card.',
+            'price' => 11000000,
+            'stock' => 5,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.products.show', $product))
+            ->assertOk()
+            ->assertSee('GeForce RTX 4070');
+
+        $this->actingAs($admin)
+            ->get(route('admin.categories.show', $category))
+            ->assertOk()
+            ->assertSee('Graphics Cards')
+            ->assertSee('GeForce RTX 4070');
+
+        $this->actingAs($admin)
+            ->get(route('admin.brands.show', $brand))
+            ->assertOk()
+            ->assertSee('NVIDIA')
+            ->assertSee('GeForce RTX 4070');
+    }
+
     public function test_admin_can_view_orders_and_update_status(): void
     {
         $admin = User::factory()->admin()->create();
@@ -278,6 +319,10 @@ class AdminManagementTest extends TestCase
      */
     public function test_customer_sees_catalog_on_dashboard_and_stock_safety_is_enforced(): void
     {
+        Http::fake([
+            'api.rss2json.com/*' => Http::response(['items' => []]),
+        ]);
+
         $customer = User::factory()->create(['role' => 'customer']);
         $category = Category::create(['name' => 'GPU', 'description' => 'Graphics cards']);
         $brand = Brand::create(['name' => 'NVIDIA', 'slug' => 'nvidia']);
